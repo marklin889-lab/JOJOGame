@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: jojo-card-game-marklin
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+

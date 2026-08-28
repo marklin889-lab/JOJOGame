@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#11120f" />
+    <title>JOJO牌</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="rotate-warning" aria-hidden="true">
+      <div class="rotate-icon">↻</div>
+      <strong>請將裝置轉為橫向</strong>
+      <span>JOJO牌以橫幅牌桌呈現</span>
+    </div>
+
+    <main id="loginScreen" class="screen login-screen">
+      <section class="hero-panel">
+        <div class="brand-mark">J</div>
+        <p class="eyebrow">ZIV LIN PRESENTS</p>
+        <h1>JOJO<span>牌</span></h1>
+        <p class="hero-copy">命運不只取決於手牌。<br />看穿下一手，奪下攻擊權。</p>
+        <div class="rule-chips">
+          <span>2–4 人連線</span>
+          <span>剪刀・石頭・布</span>
+          <span>晝夜戰場</span>
+        </div>
+      </section>
+
+      <section class="entry-panel">
+        <div>
+          <p class="eyebrow dark">PLAYER ACCESS</p>
+          <h2>進入牌桌</h2>
+          <p class="subtle">輸入 2–12 位英文或數字代號。</p>
+        </div>
+        <label class="field">
+          <span>玩家代號</span>
+          <input id="playerCode" maxlength="12" autocomplete="nickname" placeholder="例如 ZIV01" />
+        </label>
+        <div class="entry-actions">
+          <button id="createRoomButton" class="button primary">建立新房間</button>
+          <div class="join-row">
+            <input id="roomCode" maxlength="5" placeholder="房間碼" aria-label="房間碼" />
+            <button id="joinRoomButton" class="button secondary">加入</button>
+          </div>
+        </div>
+        <p class="network-note"><span class="status-dot"></span> 連線由房主的 Mac 即時同步</p>
+      </section>
+    </main>
+
+    <main id="lobbyScreen" class="screen lobby-screen hidden">
+      <section class="lobby-card">
+        <header class="lobby-header">
+          <div>
+            <p class="eyebrow dark">WAITING ROOM</p>
+            <h2>牌桌準備中</h2>
+          </div>
+          <div class="room-code-box">
+            <span>房間碼</span>
+            <strong id="lobbyRoomCode">—</strong>
+            <button id="copyRoomButton" class="icon-button" title="複製房間碼">⧉</button>
+          </div>
+        </header>
+        <div id="lobbyPlayers" class="lobby-players"></div>
+        <div class="lobby-footer">
+          <p id="lobbyHint">等待房主開始遊戲…</p>
+          <div class="lobby-actions">
+            <button id="addBotButton" class="button secondary">＋ 電腦玩家</button>
+            <button id="startGameButton" class="button primary">開始遊戲</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <main id="gameScreen" class="screen game-screen hidden">
+      <div id="gameBoard" class="game-board">
+        <div class="ambient-light"></div>
+        <div id="dayBadge" class="day-badge day" aria-label="白天">
+          <span id="dayIcon">☀</span>
+          <small id="dayText">白天</small>
+        </div>
+
+        <section id="seatTop" class="seat seat-top empty"></section>
+        <section id="seatLeft" class="seat seat-left empty"></section>
+        <section id="seatRight" class="seat seat-right empty"></section>
+
+        <section class="table-center">
+          <div class="play-zone">
+            <div class="pile-slot">
+              <div id="leadCard" class="lead-card empty-card"></div>
+            </div>
+            <div class="turn-center">
+              <p id="turnEyebrow" class="turn-eyebrow">遊戲準備中</p>
+              <h2 id="turnTitle">等待玩家</h2>
+              <p id="turnDetail">—</p>
+              <div id="pendingPanel" class="pending-panel hidden">
+                <span class="pending-ring"></span>
+                <div>
+                  <strong id="pendingTitle">效果等待結算</strong>
+                  <small id="pendingCountdown">5.0 秒</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="event-panel">
+            <div class="event-panel-head">
+              <span>牌桌紀錄</span>
+              <button id="toggleLogButton" class="icon-button">−</button>
+            </div>
+            <ol id="eventLog"></ol>
+          </aside>
+        </section>
+
+        <section id="seatBottom" class="seat seat-bottom empty"></section>
+
+        <section class="hand-dock">
+          <div class="hand-heading">
+            <button id="concedeButton" class="button danger hidden">無牌可勝・承受攻擊</button>
+          </div>
+          <div id="handCards" class="hand-cards"></div>
+        </section>
+
+        <aside id="actionPanel" class="action-panel hidden">
+          <button id="closeActionButton" class="close-button" aria-label="關閉">×</button>
+          <div class="setup-card-heading">
+            <p id="selectedCategory" class="eyebrow dark">A 功能牌</p>
+            <h3 id="selectedName">卡牌名稱</h3>
+          </div>
+          <label id="sourceField" class="mini-field">
+            <span>攻擊來源</span>
+            <select id="sourceCharacter"></select>
+          </label>
+          <label id="targetPlayerField" class="mini-field">
+            <span>指定玩家</span>
+            <select id="targetPlayer"></select>
+          </label>
+          <label id="targetCharacterField" class="mini-field">
+            <span>指定角色</span>
+            <select id="targetCharacter"></select>
+          </label>
+          <button id="playCardButton" class="button primary">確認目標並使用</button>
+          <button id="discardCardButton" class="button ghost hidden">無合法行動・棄置此牌</button>
+          <p id="actionReason" class="action-reason"></p>
+        </aside>
+
+        <aside id="attackPanel" class="attack-panel hidden" aria-live="polite">
+          <p class="eyebrow dark">ATTACK PHASE</p>
+          <h3>勝方決定攻擊角色</h3>
+          <p id="attackSummary" class="attack-summary"></p>
+          <section class="attack-choice-section">
+            <div class="attack-choice-heading">
+              <span>① 選擇我方攻擊角色</span>
+              <small id="attackPowerHint"></small>
+            </div>
+            <div id="attackSourceChoices" class="attack-character-choices"></div>
+          </section>
+          <section class="attack-choice-section">
+            <div class="attack-choice-heading">
+              <span>② 選擇對手受擊角色</span>
+            </div>
+            <div id="attackTargetChoices" class="attack-character-choices"></div>
+          </section>
+          <button id="confirmAttackButton" class="button primary">確認並發動攻擊</button>
+        </aside>
+      </div>
+    </main>
+
+    <div id="rankingModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="ranking-card">
+        <p class="eyebrow dark">FINAL RESULT</p>
+        <h2>命運的排名</h2>
+        <div id="rankingList" class="ranking-list"></div>
+        <button id="backToEntryButton" class="button primary">返回入口</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <div id="impactFlash" class="impact-flash" aria-hidden="true">
+      <span class="impact-word">BOOM!</span>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

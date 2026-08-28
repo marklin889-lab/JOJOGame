@@ -1,0 +1,15 @@
+{
+  "name": "jojo-card-game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "JOJO牌 - 四人連線卡牌遊戲",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check src/game-engine.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
